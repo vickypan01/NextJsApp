@@ -25,7 +25,7 @@ export default function LoginPage() {
       {/* Heading */}
       <h1
         className="
-          text-5xl
+          text-5x4
           md:text-6xl
           font-bold
           text-white
@@ -34,7 +34,7 @@ export default function LoginPage() {
           tracking-wide
           drop-shadow-lg
         "
-        style={{ fontFamily: "Roboto, sans-serif" }}
+        style={{ fontFamily: "Manrope" }}
       >
         Welcome to AI World !
       </h1>
@@ -43,7 +43,7 @@ export default function LoginPage() {
       <div
         className="
           w-full
-          max-w-md
+          max-w-lg
           rounded-3xl
           bg-white/95
           shadow-2xl
