@@ -35,7 +35,7 @@ export default function LoginForm() {
       setIsRedirecting(true);
 
       setTimeout(() => {
-        router.push("/modules/dashboard");
+        router.push("../dashboard");
       }, 2000);
     } catch (err) {
       console.error("Login Failed:", err);
@@ -101,8 +101,8 @@ export default function LoginForm() {
       </button>
 
       {error && (
-        <p className="text-red-500 text-sm text-center">
-          Invalid username or password
+        <p className="text-red-500 text-md text-center bg-red-100 p-2 rounded-md mt-2">
+          Invalid username or password ...!
         </p>
       )}
     </form>
