@@ -3,10 +3,14 @@
 import { useState } from "react";
 import { FaUser, FaKey, FaInfoCircle } from "react-icons/fa";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { setCredentials } from "../../lib/authSlice";
 import { useLoginMutation } from "../../service_slices/authService";
 
 export default function LoginForm() {
   const router = useRouter();
+
+  const dispatch = useDispatch();
 
   const [isRedirecting, setIsRedirecting] = useState(false);
 
@@ -26,19 +30,24 @@ export default function LoginForm() {
         password,
       }).unwrap();
 
-      console.log("Login Success:", response);
+      dispatch(
+        setCredentials({
+          accessToken: response.accessToken,
+          refreshToken: response.refreshToken,
+          user: {
+            id: response.id,
+            username: response.username,
+            email: response.email,
+          },
+        }),
+      );
 
       localStorage.setItem("accessToken", response.accessToken);
-
       localStorage.setItem("refreshToken", response.refreshToken);
-
       setIsRedirecting(true);
-
-      setTimeout(() => {
-        router.push("../dashboard");
-      }, 2000);
+      router.push("/dashboard");
     } catch (err) {
-      console.error("Login Failed:", err);
+      console.error(err);
     }
   };
 

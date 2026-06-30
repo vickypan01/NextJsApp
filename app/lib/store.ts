@@ -5,9 +5,12 @@ import {
   userAuthenticationServices,
   userAuthService,
 } from "../service_slices/authService";
+// import authSlice from "../service_slices/authenticasionDetails";
+import authReducer from "./authSlice";
 
 export const store = configureStore({
   reducer: {
+    auth: authReducer,
     [userAuthService.reducerPath]: userAuthService.reducer,
     [userAuthenticationServices.reducerPath]:
       userAuthenticationServices.reducer,

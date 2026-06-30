@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { COMMON_API_URL } from "../common_constants/appContant";
+import type { RootState } from "../lib/store";
 
 export interface LoginCredentials {
   username: string;
@@ -16,6 +17,31 @@ export interface LoginResponse {
   accessToken: string;
   refreshToken: string;
 }
+
+export interface UserDetailsResponse {
+  id: number;
+  username: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  gender: string;
+  image: string;
+}
+
+const baseQuery = fetchBaseQuery({
+  baseUrl: COMMON_API_URL,
+  credentials: "include",
+
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.accessToken;
+
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+
+    return headers;
+  },
+});
 
 export const userAuthService = createApi({
   reducerPath: "userAuthService",
@@ -35,15 +61,27 @@ export const userAuthService = createApi({
 
 export const userAuthenticationServices = createApi({
   reducerPath: "userAuthenticationServices",
-  baseQuery: fetchBaseQuery({ baseUrl: COMMON_API_URL + "auth/me" }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: COMMON_API_URL + "auth/me",
+
+    credentials: "include",
+
+    prepareHeaders: (headers, { getState }) => {
+      const token = (getState() as RootState).auth.accessToken;
+
+      if (token) {
+        headers.set("Authorization", `Bearer ${token}`);
+      }
+
+      return headers;
+    },
+  }),
+
   endpoints: (builder) => ({
-    getUserDetails: builder.query({
-      query: (credentials) => ({
+    getUserDetails: builder.query<UserDetailsResponse, void>({
+      query: () => ({
         url: "",
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${credentials.token}`,
-        },
       }),
     }),
   }),
@@ -51,7 +89,9 @@ export const userAuthenticationServices = createApi({
 
 export const refreshAuthTokenService = createApi({
   reducerPath: "refreshAuthTokenService",
-  baseQuery: fetchBaseQuery({ baseUrl: COMMON_API_URL + "auth/refresh" }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: COMMON_API_URL + "auth/refresh",
+  }),
   endpoints: (builder) => ({
     refreshToken: builder.mutation({
       query: (credentials) => ({
