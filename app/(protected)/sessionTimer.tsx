@@ -16,7 +16,6 @@ const SessionTimer = () => {
 
   return (
     <>
-      {/* Session Timer */}
       <div
         className="
           flex
@@ -34,7 +33,7 @@ const SessionTimer = () => {
         <FaClock className="text-yellow-300 text-lg" />
 
         <div className="leading-none">
-          <span className="text-xs uppercase tracking-wider text-indigo-200 pr-3s">
+          <span className="text-xs uppercase tracking-wider text-indigo-200 pr-3">
             Session Timeout
           </span>
 
@@ -44,7 +43,6 @@ const SessionTimer = () => {
         </div>
       </div>
 
-      {/* Timeout Modal */}
       <SessionTimeoutModal
         open={showModal}
         popupTime={formattedPopupTime}

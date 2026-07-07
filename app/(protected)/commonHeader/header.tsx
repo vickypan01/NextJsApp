@@ -8,8 +8,9 @@ import {
   FaBolt,
   FaChevronDown,
 } from "react-icons/fa";
+
 import { useGetUserDetailsQuery } from "../../service_slices/authService";
-import SessionTimer from "../sessionTimer";
+import SessionTimer from "../../(protected)/sessionTimer";
 
 const CommonHeaderPage = () => {
   const { data: userDetails, isLoading, error } = useGetUserDetailsQuery();
@@ -22,13 +23,32 @@ const CommonHeaderPage = () => {
 
       <div className="flex items-center gap-6">
         <SessionTimer />
+
         <div className="relative group">
           <button className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
             <FaBolt />
             <FaChevronDown size={12} />
           </button>
 
-          <div className="absolute right-0 mt-3 w-48 bg-white text-gray-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div
+            className="
+              absolute
+              right-0
+              mt-3
+              w-48
+              bg-white
+              text-gray-800
+              rounded-xl
+              shadow-xl
+              opacity-0
+              invisible
+              group-hover:opacity-100
+              group-hover:visible
+              transition-all
+              duration-300
+              z-50
+            "
+          >
             <ul>
               <li className="p-3 hover:bg-gray-100 cursor-pointer">
                 Dashboard
@@ -43,7 +63,7 @@ const CommonHeaderPage = () => {
           </div>
         </div>
 
-        {/* Notifications */}
+        {/* Notification */}
         <div className="relative group">
           <button className="relative flex items-center hover:text-yellow-300 transition-colors">
             <FaBell />
@@ -53,13 +73,31 @@ const CommonHeaderPage = () => {
             </span>
           </button>
 
-          <div className="absolute right-0 mt-3 w-64 bg-white text-gray-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div
+            className="
+              absolute
+              right-0
+              mt-3
+              w-64
+              bg-white
+              text-gray-800
+              rounded-xl
+              shadow-xl
+              opacity-0
+              invisible
+              group-hover:opacity-100
+              group-hover:visible
+              transition-all
+              duration-300
+              z-50
+            "
+          >
             <ul>
               <li className="p-3 border-b">New User Registered</li>
 
-              <li className="p-3 border-b">New AI Report Generated</li>
+              <li className="p-3 border-b">AI Report Generated</li>
 
-              <li className="p-3">Server Health Normal</li>
+              <li className="p-3">Server Running Normally</li>
             </ul>
           </div>
         </div>
@@ -71,7 +109,25 @@ const CommonHeaderPage = () => {
             <FaChevronDown size={12} />
           </button>
 
-          <div className="absolute right-0 mt-3 w-48 bg-white text-gray-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div
+            className="
+              absolute
+              right-0
+              mt-3
+              w-48
+              bg-white
+              text-gray-800
+              rounded-xl
+              shadow-xl
+              opacity-0
+              invisible
+              group-hover:opacity-100
+              group-hover:visible
+              transition-all
+              duration-300
+              z-50
+            "
+          >
             <ul>
               <li className="p-3 hover:bg-gray-100 cursor-pointer">
                 General Settings
@@ -110,7 +166,25 @@ const CommonHeaderPage = () => {
             <FaChevronDown size={12} />
           </button>
 
-          <div className="absolute right-0 mt-3 w-56 bg-white text-gray-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div
+            className="
+              absolute
+              right-0
+              mt-3
+              w-56
+              bg-white
+              text-gray-800
+              rounded-xl
+              shadow-xl
+              opacity-0
+              invisible
+              group-hover:opacity-100
+              group-hover:visible
+              transition-all
+              duration-300
+              z-50
+            "
+          >
             <ul>
               <li className="p-3 border-b">
                 <div className="font-semibold">

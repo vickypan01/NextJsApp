@@ -13,9 +13,16 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  accessToken: null,
-  refreshToken: null,
-  user: null,
+  accessToken:
+    typeof window !== "undefined" ? localStorage.getItem("accessToken") : null,
+
+  refreshToken:
+    typeof window !== "undefined" ? localStorage.getItem("refreshToken") : null,
+
+  user:
+    typeof window !== "undefined"
+      ? JSON.parse(localStorage.getItem("user") || "null")
+      : null,
 };
 
 const authSlice = createSlice({
@@ -32,6 +39,12 @@ const authSlice = createSlice({
       state.accessToken = null;
       state.refreshToken = null;
       state.user = null;
+
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        localStorage.removeItem("user");
+      }
     },
   },
 });

@@ -20,10 +20,6 @@ export default function useSessionTimeout() {
 
   const [showModal, setShowModal] = useState(false);
 
-  //--------------------------------------------
-  // Format Timer
-  //--------------------------------------------
-
   const formatTime = (time: number) => {
     const totalSeconds = Math.max(0, Math.floor(time / 1000));
 
