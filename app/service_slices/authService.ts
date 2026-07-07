@@ -28,6 +28,15 @@ export interface UserDetailsResponse {
   image: string;
 }
 
+export interface RefreshTokenRequest {
+  refreshToken: string;
+}
+
+export interface RefreshTokenResponse {
+  accessToken: string;
+  refreshToken: string;
+}
+
 const baseQuery = fetchBaseQuery({
   baseUrl: COMMON_API_URL,
   credentials: "include",
@@ -93,7 +102,7 @@ export const refreshAuthTokenService = createApi({
     baseUrl: COMMON_API_URL + "auth/refresh",
   }),
   endpoints: (builder) => ({
-    refreshToken: builder.mutation({
+    refreshToken: builder.mutation<RefreshTokenResponse, RefreshTokenRequest>({
       query: (credentials) => ({
         url: "",
         method: "POST",

@@ -1,89 +1,162 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch } from "react-redux";
-import { logout } from "../lib/authSlice";
-import { SESSION_TIMEOUT } from "../common_constants/appContant";
+import {
+  SESSION_TIMEOUT,
+  SESSION_WARNING_TIME,
+} from "../common_constants/appContant";
+
+const ONE_SECOND = 1000;
 
 export default function useSessionTimeout() {
   const router = useRouter();
-  const dispatch = useDispatch();
 
-  const initialTime = Math.floor(SESSION_TIMEOUT / 1000);
+  const sessionInterval = useRef<NodeJS.Timeout | null>(null);
+  const popupInterval = useRef<NodeJS.Timeout | null>(null);
 
-  const [remainingTime, setRemainingTime] = useState(initialTime);
+  const [sessionTime, setSessionTime] = useState(SESSION_TIMEOUT);
+  const [popupTime, setPopupTime] = useState(SESSION_WARNING_TIME);
+
   const [showModal, setShowModal] = useState(false);
 
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  //--------------------------------------------
+  // Format Timer
+  //--------------------------------------------
 
-  /**
-   * Starts the countdown timer
-   */
-  const startTimer = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
+  const formatTime = (time: number) => {
+    const totalSeconds = Math.max(0, Math.floor(time / 1000));
 
-    intervalRef.current = setInterval(() => {
-      setRemainingTime((prev) => {
-        if (prev <= 1) {
-          clearInterval(intervalRef.current!);
-          setShowModal(true);
-          return 0;
-        }
+    const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
 
-        return prev - 1;
-      });
-    }, 1000);
+    const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(
+      2,
+      "0",
+    );
+
+    const seconds = String(totalSeconds % 60).padStart(2, "0");
+
+    return `${hours}:${minutes}:${seconds}`;
   };
 
-  const continueSession = () => {
-    setShowModal(false);
+  //--------------------------------------------
+  // Logout
+  //--------------------------------------------
 
-    setRemainingTime(initialTime);
+  const logoutUser = useCallback(() => {
+    if (sessionInterval.current) clearInterval(sessionInterval.current);
 
-    startTimer();
-  };
-
-  /**
-   * Logout user
-   */
-  const logoutUser = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
-
-    dispatch(logout());
+    if (popupInterval.current) clearInterval(popupInterval.current);
 
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
 
     router.replace("/login");
-  };
+  }, [router]);
 
-  /**
-   * Format timer
-   * HH:MM:SS
-   */
-  const formattedTime = new Date(remainingTime * 1000)
-    .toISOString()
-    .substring(11, 19);
+  //--------------------------------------------
+  // Popup Countdown
+  //--------------------------------------------
+
+  const startPopupTimer = useCallback(() => {
+    if (popupInterval.current) {
+      clearInterval(popupInterval.current);
+    }
+
+    popupInterval.current = setInterval(() => {
+      setPopupTime((previous) => {
+        if (previous <= ONE_SECOND) {
+          clearInterval(popupInterval.current!);
+
+          logoutUser();
+
+          return 0;
+        }
+
+        return previous - ONE_SECOND;
+      });
+    }, ONE_SECOND);
+  }, [logoutUser]);
+
+  //--------------------------------------------
+  // Session Countdown
+  //--------------------------------------------
+
+  const startSessionTimer = useCallback(() => {
+    if (sessionInterval.current) {
+      clearInterval(sessionInterval.current);
+    }
+
+    setShowModal(false);
+
+    setPopupTime(SESSION_WARNING_TIME);
+
+    setSessionTime(SESSION_TIMEOUT);
+
+    sessionInterval.current = setInterval(() => {
+      setSessionTime((previous) => {
+        if (previous <= SESSION_WARNING_TIME) {
+          clearInterval(sessionInterval.current!);
+
+          setShowModal(true);
+
+          startPopupTimer();
+
+          return previous;
+        }
+
+        return previous - ONE_SECOND;
+      });
+    }, ONE_SECOND);
+  }, [startPopupTimer]);
+
+  //--------------------------------------------
+  // Continue Session
+  //--------------------------------------------
+
+  const continueSession = useCallback(() => {
+    if (popupInterval.current) {
+      clearInterval(popupInterval.current);
+    }
+
+    startSessionTimer();
+  }, [startSessionTimer]);
+
+  //--------------------------------------------
+  // Initial Load
+  //--------------------------------------------
 
   useEffect(() => {
-    startTimer();
+    const timer = setTimeout(() => {
+      startSessionTimer();
+    }, 0);
 
     return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
+      clearTimeout(timer);
+
+      if (sessionInterval.current) {
+        clearInterval(sessionInterval.current);
+      }
+
+      if (popupInterval.current) {
+        clearInterval(popupInterval.current);
       }
     };
-  }, []);
+  }, [startSessionTimer]);
 
   return {
-    formattedTime,
     showModal,
+
+    sessionTime,
+
+    popupTime,
+
+    formattedSessionTime: formatTime(sessionTime),
+
+    formattedPopupTime: formatTime(popupTime),
+
     continueSession,
+
     logoutUser,
   };
 }
