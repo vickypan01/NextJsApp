@@ -21,12 +21,9 @@ export default function RootLayout({
           <div className="flex flex-col h-screen">
             <CommonHeaderPage />
 
-            {/* Content Area */}
             <div className="flex flex-1 overflow-hidden">
-              {/* Sidebar */}
               <SideBarMenuPage />
 
-              {/* Main Content */}
               <main className="flex-1 p-6 overflow-auto bg-slate-100">
                 {children}
               </main>
