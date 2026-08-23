@@ -5,7 +5,6 @@ import { FaUser, FaEnvelope, FaKey, FaInfoCircle } from "react-icons/fa";
 export default function SignupForm() {
   return (
     <form className="space-y-6">
-      {/* Name */}
       <div className="relative">
         <FaUser
           className="

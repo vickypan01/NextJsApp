@@ -44,6 +44,8 @@ export default function LoginForm() {
 
       localStorage.setItem("accessToken", response.accessToken);
       localStorage.setItem("refreshToken", response.refreshToken);
+      document.cookie = `accessToken=${response.accessToken}; path=/`;
+      document.cookie = `refreshToken=${response.refreshToken}; path=/`;
       setIsRedirecting(true);
       router.push("/dashboard");
     } catch (err) {
@@ -55,14 +57,12 @@ export default function LoginForm() {
 
   return (
     <form className="space-y-6" onSubmit={handleLogin}>
-      {/* Progress Bar */}
       {loading && (
         <div className="absolute top-0 left-0 w-full h-1 bg-gray-200 overflow-hidden">
           <div className="h-full bg-indigo-600 animate-[loading_2s_linear_infinite]" />
         </div>
       )}
 
-      {/* Username */}
       <div className="relative">
         <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
 

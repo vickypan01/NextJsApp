@@ -2,6 +2,10 @@
 
 import React, { useState } from "react";
 import Tabs, { TabItem } from "@/common_components/Tabs/tabs";
+import UploadDocument from "./uploadDocument";
+import UserDetails from "./userDetails";
+import TaxInformation from "./taxInformation";
+import DetailedSummary from "./detailsSummary";
 
 const tabs: TabItem[] = [
   {
@@ -30,13 +34,29 @@ const TabProgressForm = () => {
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
 
       <div className="mt-8 rounded-lg border p-6">
-        {activeTab === "overview" && <h2>Upload Documents</h2>}
+        {activeTab === "overview" && (
+          <div>
+            <UploadDocument />
+          </div>
+        )}
 
-        {activeTab === "users" && <h2>Personal Details</h2>}
+        {activeTab === "users" && (
+          <div>
+            <UserDetails />
+          </div>
+        )}
 
-        {activeTab === "roles" && <h2>Financial Information</h2>}
+        {activeTab === "roles" && (
+          <div>
+            <TaxInformation />
+          </div>
+        )}
 
-        {activeTab === "permissions" && <h2>Permissions Content</h2>}
+        {activeTab === "permissions" && (
+          <div>
+            <DetailedSummary />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -8,12 +8,31 @@ import {
   FaBolt,
   FaChevronDown,
 } from "react-icons/fa";
-
+import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { logout } from "../../lib/authSlice";
 import { useGetUserDetailsQuery } from "../../service_slices/authService";
 import SessionTimer from "../../(protected)/sessionTimer";
 
 const CommonHeaderPage = () => {
   const { data: userDetails, isLoading, error } = useGetUserDetailsQuery();
+  const router = useRouter();
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    // Clear Redux
+    dispatch(logout());
+
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+
+    document.cookie =
+      "accessToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie =
+      "refreshToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+
+    router.replace("/login");
+  };
 
   return (
     <header className="h-16 bg-indigo-600 text-white flex items-center justify-between px-6 shadow-md">
@@ -206,7 +225,10 @@ const CommonHeaderPage = () => {
                 Account Settings
               </li>
 
-              <li className="p-3 hover:bg-red-50 text-red-600 cursor-pointer">
+              <li
+                onClick={handleLogout}
+                className="p-3 hover:bg-red-50 text-red-600 cursor-pointer"
+              >
                 Logout
               </li>
             </ul>
