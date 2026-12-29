@@ -29,3 +29,4 @@ export const ERROR_MESSAGES = {
 };
 
 export const COMMON_API_URL = "https://dummyjson.com/";
+export const COMMON_API_ENDPOINTS_01 = "https://www.alphavantage.co/";

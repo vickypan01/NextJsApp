@@ -1,18 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import FileUpload from "../../common_components/fileUpload";
+import DashboardUpperFrame from "./dashboard_upperFrame";
 
 export default function UploadSection() {
-  const [file, setFile] = useState<File | null>(null);
-
   return (
-    <FileUpload
-      accept="image/*"
-      onChange={(selectedFile) => {
-        setFile(selectedFile);
-        console.log(selectedFile);
-      }}
-    />
+    <div className="flex flex-col items-center justify-center w-full h-full">
+      <h2>Dashboard</h2>
+      <DashboardUpperFrame />
+    </div>
   );
 }
