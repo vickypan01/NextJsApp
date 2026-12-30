@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useGetDashboardApiDetailsQuery } from "@/service_slices/dashboard_api_details";
+import { MILLISECONDS_PER_SECOND } from "@/common_constants/appContant";
 
 interface MarketCard {
   time: string;
@@ -98,7 +99,7 @@ const DashboardUpperFrame = () => {
 
     const interval = window.setInterval(() => {
       setMarketTick((tick) => tick + 1);
-    }, 5000);
+    }, MILLISECONDS_PER_SECOND);
 
     return () => window.clearInterval(interval);
   }, [latestCandles.length]);
@@ -130,7 +131,6 @@ const DashboardUpperFrame = () => {
 
   return (
     <section className="w-full space-y-6 p-4 md:p-6">
-      {/* Dashboard Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -166,7 +166,6 @@ const DashboardUpperFrame = () => {
         </div>
       </div>
 
-      {/* Market Cards */}
       {marketData.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {marketData.map((item, index) => {
@@ -184,7 +183,6 @@ const DashboardUpperFrame = () => {
                 key={item.time}
                 className={`group relative isolate overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-br ${style.background} p-5 text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl`}
               >
-                {/* Glossy effects */}
                 <div
                   className={`pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full ${style.glow} opacity-20 blur-3xl transition duration-500 group-hover:scale-150`}
                 />
@@ -192,7 +190,6 @@ const DashboardUpperFrame = () => {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/20" />
 
                 <div className="relative z-10">
-                  {/* Card Header */}
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-medium uppercase tracking-widest text-white/60">
@@ -209,7 +206,6 @@ const DashboardUpperFrame = () => {
                     </span>
                   </div>
 
-                  {/* Price */}
                   <div className="mt-7">
                     <p className="text-xs text-white/60">
                       Simulated Current Price
@@ -237,10 +233,8 @@ const DashboardUpperFrame = () => {
                     </div>
                   </div>
 
-                  {/* Divider */}
                   <div className="my-5 border-t border-white/15" />
 
-                  {/* OHLC Data */}
                   <div className="grid grid-cols-2 gap-x-4 gap-y-4">
                     <div>
                       <p className="text-xs text-white/50">OPEN</p>
@@ -271,7 +265,6 @@ const DashboardUpperFrame = () => {
                     </div>
                   </div>
 
-                  {/* Timestamp */}
                   <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
                     <span className="text-xs text-white/50">Candle Time</span>
 
@@ -290,10 +283,10 @@ const DashboardUpperFrame = () => {
         </div>
       )}
 
-      <p className="text-xs text-slate-400">
+      {/* <p className="text-xs text-slate-400">
         Demo visualization: prices are simulated locally every 5 seconds.
         Historical OHLC and volume values come from Alpha Vantage.
-      </p>
+      </p> */}
     </section>
   );
 };
